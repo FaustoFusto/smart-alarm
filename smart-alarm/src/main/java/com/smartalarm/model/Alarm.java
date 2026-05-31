@@ -1,6 +1,7 @@
 
 package com.smartalarm.model;
 
+import com.smartalarm.sound.SoundProfile;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.Set;
@@ -13,8 +14,10 @@ public class Alarm {
     private LocalTime time;
     private boolean active;
     private Set<DayOfWeek> repeatDays;
+    private SoundProfile soundProfile;
 
-    public Alarm(String label, LocalTime time, Set<DayOfWeek> repeatDays) {
+    public Alarm(String label, LocalTime time, Set<DayOfWeek> repeatDays, SoundProfile soundProfile) {
+        this.soundProfile = soundProfile;
         this.id = UUID.randomUUID();
         this.label = label;
         this.time = time;
@@ -50,12 +53,17 @@ public class Alarm {
         return repeatDays;
     }
 
+    public SoundProfile getSoundProfile() {
+        return soundProfile;
+    }
+
     @Override
     public String toString() {
         return "Alarm{" +
                 "label=" + label +
                 ", time=" + time +
                 ", active=" + active +
+                ", soundProfile=" + soundProfile +
                 '}';
     }
 
